@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Outfit } from "next/font/google";
+import "../site/site.css";
 import {
   getCorretorPorCreci,
   getImoveisDoCorretor,
@@ -10,6 +12,13 @@ import { SEM_OTIMIZACAO_IMAGEM } from "@/lib/imagemConfig";
 // do banco (mesma fonte do site), então preço, fotos e lista sempre
 // acompanham o que está cadastrado — atualiza a cada 60 segundos.
 export const revalidate = 60;
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  weight: ["200", "300", "400", "500", "600"],
+  display: "swap",
+});
 
 const CRECI_VALDIR = "15495";
 const WHATSAPP_PADRAO = "5581999888975";
@@ -47,158 +56,171 @@ export default async function ValdirPage() {
   const imoveis = corretor ? await getImoveisDoCorretor(corretor.id, 8) : [];
   const numero = soDigitos(corretor?.telefone);
 
+  const Titulo = ({ children }: { children: React.ReactNode }) => (
+    <h2 className="rotulo-luxo mb-5 mt-12 text-gold">
+      <span className="fio-luxo" />
+      {children}
+    </h2>
+  );
+
   return (
-    <main className="min-h-screen bg-[#F7F3EC] pb-12 text-[#2C2C2A]">
-      <header className="rounded-b-[28px] bg-gradient-to-br from-[#1B4B5A] to-[#2A6577] px-5 pb-14 pt-10 text-center text-white">
-        <div className="relative mx-auto mb-3.5 h-[104px] w-[104px] overflow-hidden rounded-full border-[3px] border-white/60 bg-[#C9A876]">
-          <Image
-            src="/valdir/foto.jpg"
-            alt="Valdir Pereira"
-            fill
-            sizes="104px"
-            className="object-cover"
-            priority
+    <div className={`${outfit.variable} site-luxo`}>
+      <main className="pb-12">
+        <header className="bg-navy px-6 pb-16 pt-10 text-center text-white">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo/dunna-site-branco.png"
+            alt="Dunna Imóveis de Praia"
+            className="entrada-luxo mx-auto mb-8 h-9 w-auto"
           />
-        </div>
-        <h1 className="text-[22px] font-bold">Valdir Pereira</h1>
-        <p className="mt-1 text-sm opacity-90">
-          Dunna Imóveis de Praia
-          <br />
-          Litoral de Pernambuco
-        </p>
-        <span className="mt-2.5 inline-block rounded-full bg-white/15 px-3 py-1 text-xs tracking-wider">
-          CRECI {CRECI_VALDIR}
-        </span>
-      </header>
-
-      <div className="mx-auto max-w-[480px] px-[18px]">
-        <a
-          href={linkWhatsapp(
-            numero,
-            "Olá Valdir! Vi seu Instagram e quero receber mais informações sobre imóveis de praia."
-          )}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative -mt-7 block rounded-2xl bg-[#25D366] p-4 text-center text-[17px] font-bold text-white shadow-xl"
-        >
-          Falar com o Valdir no WhatsApp
-          <small className="block text-xs font-normal">
-            Receba valores, plantas e condições
-          </small>
-        </a>
-
-        <h2 className="mb-3 mt-8 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#1B4B5A]">
-          Imóveis em destaque
-        </h2>
-
-        {imoveis.length === 0 && (
-          <p className="rounded-2xl bg-white p-4 text-sm text-slate-600 shadow-sm">
-            Veja todos os imóveis disponíveis no site da Dunna.
+          <div className="entrada-luxo-2 relative mx-auto mb-5 h-28 w-28 overflow-hidden rounded-full border border-gold">
+            <Image
+              src="/valdir/foto.jpg"
+              alt="Valdir Pereira"
+              fill
+              sizes="112px"
+              className="object-cover"
+              priority
+            />
+          </div>
+          <h1 className="entrada-luxo-2 text-3xl text-white">Valdir Pereira</h1>
+          <p className="entrada-luxo-3 mt-2 text-sm font-light text-white/70">
+            Dunna Imóveis de Praia · Litoral de Pernambuco
           </p>
-        )}
-
-        {imoveis.map((imovel) => {
-          const local = [imovel.bairro, imovel.cidade]
-            .filter(Boolean)
-            .join(" · ");
-          const specs = [
-            imovel.quartos
-              ? `${imovel.quartos} ${imovel.quartos === 1 ? "quarto" : "quartos"}`
-              : null,
-            imovel.area_privativa ? `${imovel.area_privativa} m²` : null,
-          ]
-            .filter(Boolean)
-            .join(" · ");
-
-          return (
-            <a
-              key={imovel.id}
-              href={`/site/imoveis/${imovel.slug}`}
-              className="mb-3.5 block overflow-hidden rounded-2xl bg-white shadow-sm"
-            >
-              <div className="relative aspect-[4/3] w-full bg-gradient-to-br from-[#1B4B5A] to-[#C9A876]">
-                {imovel.foto_capa && (
-                  <Image
-                    src={imovel.foto_capa}
-                    alt={imovel.titulo}
-                    fill
-                    sizes="(max-width: 480px) 100vw, 444px"
-                    className="object-cover"
-                    unoptimized={SEM_OTIMIZACAO_IMAGEM}
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-3 text-xs font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,.5)]">
-                  {local}
-                </span>
-              </div>
-              <div className="px-4 pb-4 pt-3.5">
-                <h3 className="text-base font-semibold text-[#1B4B5A]">
-                  {imovel.titulo}
-                </h3>
-                {specs && <p className="mt-0.5 text-[13px] text-slate-600">{specs}</p>}
-                <p className="mt-2 font-bold">{formatarPreco(imovel.preco)}</p>
-                <span className="mt-2.5 inline-block text-[13px] font-bold text-[#128C4B]">
-                  Ver detalhes →
-                </span>
-              </div>
-            </a>
-          );
-        })}
-
-        <a
-          href={`${SITE}/imoveis`}
-          className="mb-3.5 block rounded-2xl bg-white p-4 shadow-sm"
-        >
-          <h3 className="text-base font-semibold text-[#1B4B5A]">
-            Veja todos os imóveis
-          </h3>
-          <p className="mt-0.5 text-[13px] text-slate-600">
-            Porto de Galinhas, Carneiros, Muro Alto, Tamandaré e Milagres
-          </p>
-          <span className="mt-2 inline-block text-[13px] font-bold text-[#1B4B5A]">
-            Abrir o site →
+          <span className="rotulo-luxo entrada-luxo-3 mt-4 inline-block border border-gold/60 px-3 py-1.5 text-gold-light">
+            CRECI {CRECI_VALDIR}
           </span>
-        </a>
+        </header>
 
-        <h2 className="mb-3 mt-8 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#1B4B5A]">
-          Sobre mim
-        </h2>
-        <div className="rounded-2xl bg-white p-[18px] text-sm shadow-sm">
-          <p>
-            Há mais de 10 anos ajudo famílias e investidores a encontrar o
-            imóvel de praia certo no litoral de Pernambuco.
-          </p>
-          <p className="mt-2.5">
-            Atendimento com transparência e confiança, do primeiro contato até
-            a entrega das chaves.
-          </p>
-        </div>
-
-        <h2 className="mb-3 mt-8 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#1B4B5A]">
-          Me acompanhe
-        </h2>
-        {[
-          { href: INSTAGRAM, texto: "Instagram @valdirpereira.imoveis" },
-          { href: YOUTUBE, texto: "YouTube: tours completos" },
-        ].map((l) => (
+        <div className="mx-auto max-w-[480px] px-5">
           <a
-            key={l.href}
-            href={l.href}
+            href={linkWhatsapp(
+              numero,
+              "Olá Valdir! Vi seu Instagram e quero receber mais informações sobre imóveis de praia."
+            )}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-2.5 flex items-center justify-between rounded-[14px] bg-white px-4 py-3.5 font-semibold text-[#1B4B5A] shadow-sm"
+            className="relative -mt-7 block bg-gold px-4 py-4 text-center text-white shadow-lg transition hover:bg-gold-dark"
           >
-            {l.texto} <span className="text-[#C9A876]">→</span>
+            <span className="rotulo-luxo block">
+              Falar com o Valdir no WhatsApp
+            </span>
+            <small className="mt-1 block text-xs font-light text-white/85">
+              Receba valores, plantas e condições
+            </small>
           </a>
-        ))}
 
-        <footer className="mt-8 text-center text-xs text-slate-500">
-          Valdir Pereira · CRECI {CRECI_VALDIR}
-          <br />
-          Dunna Imóveis de Praia · CRECI 19602-J
-        </footer>
-      </div>
-    </main>
+          <Titulo>Imóveis em destaque</Titulo>
+
+          {imoveis.length === 0 && (
+            <p className="bg-white p-4 text-sm text-slate-600 shadow-sm">
+              Veja todos os imóveis disponíveis no site da Dunna.
+            </p>
+          )}
+
+          {imoveis.map((imovel) => {
+            const local = [imovel.bairro, imovel.cidade]
+              .filter(Boolean)
+              .join(" · ");
+            const specs = [
+              imovel.quartos
+                ? `${imovel.quartos} ${imovel.quartos === 1 ? "quarto" : "quartos"}`
+                : null,
+              imovel.area_privativa ? `${imovel.area_privativa} m²` : null,
+            ]
+              .filter(Boolean)
+              .join(" · ");
+
+            return (
+              <a
+                key={imovel.id}
+                href={`/site/imoveis/${imovel.slug}`}
+                className="zoom-luxo mb-5 block overflow-hidden bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-navy">
+                  {imovel.foto_capa && (
+                    <Image
+                      src={imovel.foto_capa}
+                      alt={imovel.titulo}
+                      fill
+                      sizes="(max-width: 480px) 100vw, 440px"
+                      className="object-cover"
+                      unoptimized={SEM_OTIMIZACAO_IMAGEM}
+                    />
+                  )}
+                  {local && (
+                    <span className="rotulo-luxo absolute left-3 top-3 bg-gold px-2.5 py-1 text-white">
+                      {local}
+                    </span>
+                  )}
+                </div>
+                <div className="px-5 pb-5 pt-4">
+                  <h3 className="text-lg text-navy">{imovel.titulo}</h3>
+                  {specs && (
+                    <p className="mt-0.5 text-[13px] font-light text-slate-500">
+                      {specs}
+                    </p>
+                  )}
+                  <p className="mt-3 text-xl font-light text-gold-dark">
+                    {formatarPreco(imovel.preco)}
+                  </p>
+                  <span className="rotulo-luxo mt-3 inline-block text-navy">
+                    Ver detalhes →
+                  </span>
+                </div>
+              </a>
+            );
+          })}
+
+          <a
+            href={`${SITE}/imoveis`}
+            className="mb-5 block bg-navy p-5 text-white shadow-sm transition hover:-translate-y-1"
+          >
+            <h3 className="text-lg text-white">Veja todos os imóveis</h3>
+            <p className="mt-1 text-[13px] font-light text-white/70">
+              Porto de Galinhas, Carneiros, Muro Alto, Tamandaré e Milagres
+            </p>
+            <span className="rotulo-luxo mt-3 inline-block text-gold-light">
+              Abrir o site →
+            </span>
+          </a>
+
+          <Titulo>Sobre mim</Titulo>
+          <div className="bg-white p-5 text-sm font-light leading-relaxed shadow-sm">
+            <p>
+              Há mais de 10 anos ajudo famílias e investidores a encontrar o
+              imóvel de praia certo no litoral de Pernambuco.
+            </p>
+            <p className="mt-3">
+              Atendimento com transparência e confiança, do primeiro contato
+              até a entrega das chaves.
+            </p>
+          </div>
+
+          <Titulo>Me acompanhe</Titulo>
+          {[
+            { href: INSTAGRAM, texto: "Instagram @valdirpereira.imoveis" },
+            { href: YOUTUBE, texto: "YouTube: tours completos" },
+          ].map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mb-3 flex items-center justify-between bg-white px-5 py-4 text-navy shadow-sm transition hover:-translate-y-0.5"
+            >
+              {l.texto} <span className="text-gold">→</span>
+            </a>
+          ))}
+
+          <footer className="mt-10 text-center text-xs font-light text-slate-500">
+            <span className="fio-luxo !mr-0 mb-4 block !w-10 mx-auto" />
+            Valdir Pereira · CRECI {CRECI_VALDIR}
+            <br />
+            Dunna Imóveis de Praia · CRECI 19602-J
+          </footer>
+        </div>
+      </main>
+    </div>
   );
 }

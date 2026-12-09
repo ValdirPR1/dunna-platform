@@ -176,3 +176,42 @@ export async function getImoveisSemelhantes(
 
   return anexarFotosCapa(lista.slice(0, 4));
 }
+
+// Página pessoal do corretor (link da bio do Instagram): acha o
+// corretor pelo CRECI e lista os imóveis publicados dele. Como lê
+// direto do banco, o preço e a lista acompanham o site sempre.
+export async function getCorretorPorCreci(
+  creci: string
+): Promise<CorretorSite | null> {
+  const { data, error } = await supabase
+    .from("corretores")
+    .select("id, nome, telefone, creci, foto")
+    .ilike("creci", `%${creci}%`)
+    .limit(1)
+    .maybeSingle();
+
+  if (error || !data) return null;
+
+  return data as CorretorSite;
+}
+
+export async function getImoveisDoCorretor(
+  corretorId: string,
+  limite = 8
+): Promise<ImovelSite[]> {
+  const { data, error } = await supabase
+    .from("imoveis")
+    .select("*")
+    .eq("publicado", true)
+    .eq("corretor_id", corretorId)
+    .order("destaque", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false })
+    .limit(limite);
+
+  if (error || !data) {
+    if (error) console.error(error);
+    return [];
+  }
+
+  return anexarFotosCapa(data as ImovelSite[]);
+}

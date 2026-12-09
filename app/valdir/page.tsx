@@ -83,13 +83,13 @@ export default async function ValdirPage() {
       `}</style>
       <main className="pb-12">
         <header className="relative isolate overflow-hidden bg-[#0a0a0a] text-center text-white">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[560px] sm:aspect-[5/6]">
+          <div className="relative mx-auto aspect-[1/1] w-full max-w-[560px]">
             <Image
               src="/valdir/hero.jpg"
               alt="Valdir Pereira"
               fill
               sizes="(max-width: 560px) 100vw, 560px"
-              className="object-cover object-[50%_15%]"
+              className="object-cover object-[50%_20%]"
               priority
             />
             {/* tinge dourado sobre a foto + degradê para o preto embaixo */}
@@ -98,19 +98,15 @@ export default async function ValdirPage() {
             <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0a0a0a]/80 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-gold-dark/40 to-transparent" />
 
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo/dunna-site-branco.png"
-              alt="Dunna Imóveis de Praia"
-              className="entrada-luxo absolute left-5 top-5 h-7 w-auto"
-            />
 
             <div className="absolute inset-x-0 bottom-0 px-6 pb-14">
               <h1 className="entrada-luxo-2 text-4xl text-white">
                 Valdir Pereira
               </h1>
               <p className="entrada-luxo-3 mt-2 text-sm font-light text-white/80">
-                Dunna Imóveis de Praia · Litoral de Pernambuco e Alagoas
+                Imóveis de Praia
+                <br />
+                Litoral de Pernambuco e Alagoas
               </p>
               <span className="rotulo-luxo entrada-luxo-3 mt-4 inline-block border border-gold/70 px-3 py-1.5 text-gold-light">
                 CRECI-PE {CRECI_VALDIR} · CRECI-AL {CRECI_ALAGOAS}
@@ -283,6 +279,12 @@ export default async function ValdirPage() {
           ))}
 
           <footer className="mt-10 text-center text-xs font-light text-slate-500">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo/dunna-site-recortado.png"
+              alt="Dunna Imóveis de Praia"
+              className="mx-auto mb-4 h-10 w-auto"
+            />
             <span className="fio-luxo !mr-0 mb-4 block !w-10 mx-auto" />
             Valdir Pereira · CRECI-PE {CRECI_VALDIR} · CRECI-AL {CRECI_ALAGOAS}
             <br />

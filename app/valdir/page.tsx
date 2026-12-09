@@ -73,6 +73,12 @@ export default async function ValdirPage() {
 
   return (
     <div className={`${outfit.variable} site-luxo`}>
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "try{history.scrollRestoration='manual';if(location.hash){history.replaceState(null,'',location.pathname+location.search)}window.scrollTo(0,0)}catch(e){}",
+        }}
+      />
       <style>{`
         html{scroll-behavior:smooth}
         @keyframes zap-balanca{0%,60%,100%{transform:rotate(0)}5%{transform:rotate(-16deg)}10%{transform:rotate(14deg)}15%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}25%{transform:rotate(-6deg)}30%{transform:rotate(0)}}

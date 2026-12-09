@@ -22,6 +22,7 @@ export interface ImovelSite {
   iptu: number | null;
   iptu_periodicidade: string | null;
   destaque: boolean | null;
+  mostrar_minisite_valdir?: boolean | null;
   publicado: boolean;
   ativo: boolean | null;
   selo: string | null;

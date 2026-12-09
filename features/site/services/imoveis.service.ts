@@ -215,3 +215,22 @@ export async function getImoveisDoCorretor(
 
   return anexarFotosCapa(data as ImovelSite[]);
 }
+
+// Imóveis marcados no CRM como "Mostrar no mini site do Valdir".
+// Se nenhum estiver marcado (ou a coluna ainda não existir), devolve
+// lista vazia e a página cai no comportamento antigo (imóveis do corretor).
+export async function getImoveisMinisiteValdir(
+  limite = 12
+): Promise<ImovelSite[]> {
+  const { data, error } = await supabase
+    .from("imoveis")
+    .select("*")
+    .eq("publicado", true)
+    .eq("mostrar_minisite_valdir", true)
+    .order("destaque", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false })
+    .limit(limite);
+
+  if (error || !data || data.length === 0) return [];
+  return anexarFotosCapa(data as ImovelSite[]);
+}

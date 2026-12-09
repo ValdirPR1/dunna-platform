@@ -21,6 +21,7 @@ export interface Imovel {
   iptu: number | null;
   iptu_periodicidade: string | null;
   destaque: boolean | null;
+  mostrar_minisite_valdir?: boolean | null;
   publicado: boolean | null;
   ativo: boolean | null;
   descricao: string | null;

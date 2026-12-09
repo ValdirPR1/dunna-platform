@@ -62,6 +62,8 @@ aceita_permuta?: boolean;
 
 destaque?: boolean;
 
+mostrar_minisite_valdir?: boolean;
+
 publicar_site?: boolean;
 
 publicar_instagram?: boolean;

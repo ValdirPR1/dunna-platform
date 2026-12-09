@@ -6,6 +6,7 @@ import "../site/site.css";
 import {
   getCorretorPorCreci,
   getImoveisDoCorretor,
+  getImoveisMinisiteValdir,
 } from "@/features/site/services/imoveis.service";
 import CarrosselFotos from "./CarrosselFotos";
 
@@ -57,7 +58,15 @@ function linkWhatsapp(numero: string, texto: string) {
 
 export default async function ValdirPage() {
   const corretor = await getCorretorPorCreci(CRECI_VALDIR);
-  const imoveis = corretor ? await getImoveisDoCorretor(corretor.id, 8) : [];
+  // Prioridade: imóveis marcados no CRM para o mini site; se não houver
+  // nenhum marcado, mostra os do corretor.
+  const marcados = await getImoveisMinisiteValdir(12);
+  const imoveis =
+    marcados.length > 0
+      ? marcados
+      : corretor
+        ? await getImoveisDoCorretor(corretor.id, 8)
+        : [];
   const numero = soDigitos(corretor?.telefone);
 
   const Titulo = ({

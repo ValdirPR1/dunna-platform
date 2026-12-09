@@ -61,6 +61,7 @@ const camposIniciais = {
   selo: "",
   publicado: false,
   destaque: false,
+  mostrar_minisite_valdir: false,
 };
 
 export default function EditarImovelPage() {
@@ -125,6 +126,7 @@ export default function EditarImovelPage() {
           selo: imovel.selo ?? "",
           publicado: imovel.publicado ?? false,
           destaque: imovel.destaque ?? false,
+          mostrar_minisite_valdir: imovel.mostrar_minisite_valdir ?? false,
         });
 
         setDetalhes(imovel.detalhes ?? []);
@@ -223,6 +225,7 @@ export default function EditarImovelPage() {
         selo: form.selo || null,
         publicado: form.publicado,
         destaque: form.destaque,
+        mostrar_minisite_valdir: form.mostrar_minisite_valdir,
         // Publicar no site já implica publicar em portais (Lais, ZAP,
         // VivaReal) — um imóvel visível pro público deve estar
         // disponível pra Lais oferecer também, sem precisar de uma
@@ -681,6 +684,16 @@ export default function EditarImovelPage() {
                 className="h-5 w-5 accent-gold"
             />
             Mostrar na home do site (destaque)
+          </label>
+
+          <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans text-navy">
+            <input
+                type="checkbox"
+                checked={form.mostrar_minisite_valdir}
+                onChange={(e) => atualizar("mostrar_minisite_valdir", e.target.checked)}
+                className="h-5 w-5 accent-gold"
+            />
+            Mostrar no mini site do Valdir (link da bio)
           </label>
 
         </div>

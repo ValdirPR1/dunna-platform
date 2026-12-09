@@ -72,7 +72,14 @@ export default async function ValdirPage() {
 
   return (
     <div className={`${outfit.variable} site-luxo`}>
-      <style>{`html{scroll-behavior:smooth}`}</style>
+      <style>{`
+        html{scroll-behavior:smooth}
+        @keyframes zap-balanca{0%,60%,100%{transform:rotate(0)}5%{transform:rotate(-16deg)}10%{transform:rotate(14deg)}15%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}25%{transform:rotate(-6deg)}30%{transform:rotate(0)}}
+        @keyframes zap-pulso{0%{box-shadow:0 0 0 0 rgba(217,191,139,.55)}70%{box-shadow:0 0 0 16px rgba(217,191,139,0)}100%{box-shadow:0 0 0 0 rgba(217,191,139,0)}}
+        .zap-icone{animation:zap-balanca 3.2s ease-in-out infinite;transform-origin:50% 60%}
+        .zap-botao{animation:zap-pulso 2.4s ease-out infinite}
+        @media (prefers-reduced-motion:reduce){.zap-icone,.zap-botao{animation:none}}
+      `}</style>
       <main className="pb-12">
         <header className="relative isolate overflow-hidden bg-[#0a0a0a] text-center text-white">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[560px] sm:aspect-[5/6]">
@@ -94,7 +101,7 @@ export default async function ValdirPage() {
             <img
               src="/logo/dunna-site-branco.png"
               alt="Dunna Imóveis de Praia"
-              className="entrada-luxo absolute left-1/2 top-6 h-9 w-auto -translate-x-1/2"
+              className="entrada-luxo absolute left-5 top-5 h-7 w-auto"
             />
 
             <div className="absolute inset-x-0 bottom-0 px-6 pb-14">
@@ -119,14 +126,26 @@ export default async function ValdirPage() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative -mt-8 block bg-gradient-to-r from-gold-dark via-gold to-gold-light px-4 py-4 text-center text-white shadow-xl transition hover:brightness-110"
+            className="zap-botao relative -mt-8 flex items-center justify-center gap-3 bg-gradient-to-r from-gold-dark via-gold to-gold-light px-4 py-4 text-white shadow-xl transition hover:brightness-110"
           >
-            <span className="rotulo-luxo block">
-              Falar com o Valdir no WhatsApp
+            <svg
+              viewBox="0 0 24 24"
+              width="34"
+              height="34"
+              fill="currentColor"
+              aria-hidden="true"
+              className="zap-icone shrink-0"
+            >
+              <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.22-.36a9.43 9.43 0 0 1-1.45-5.04c0-5.21 4.24-9.45 9.46-9.45 2.52 0 4.9.98 6.68 2.77a9.4 9.4 0 0 1 2.76 6.69c0 5.21-4.24 9.46-9.43 9.46zM20.52 3.45A11.35 11.35 0 0 0 12.05 0C5.78 0 .68 5.1.68 11.37c0 2 .52 3.96 1.52 5.69L.57 23l6.08-1.6a11.36 11.36 0 0 0 5.4 1.38h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.05z" />
+            </svg>
+            <span className="text-left">
+              <span className="rotulo-luxo block">
+                Falar com o Valdir no WhatsApp
+              </span>
+              <small className="mt-1 block text-xs font-light text-white/90">
+                Receba valores, plantas e condições
+              </small>
             </span>
-            <small className="mt-1 block text-xs font-light text-white/85">
-              Receba valores, plantas e condições
-            </small>
           </a>
 
           <nav

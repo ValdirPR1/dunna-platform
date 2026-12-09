@@ -25,6 +25,7 @@ const CRECI_VALDIR = "15495";
 const CRECI_ALAGOAS = "11879";
 const WHATSAPP_PADRAO = "5581999888975";
 const INSTAGRAM = "https://www.instagram.com/valdirpereira.imoveis/";
+const INSTAGRAM_DUNNA = "https://www.instagram.com/dunnaimoveisdepraia/";
 const YOUTUBE = "https://www.youtube.com/@valdirpereiracorretor";
 const SITE = "/site";
 
@@ -268,6 +269,7 @@ export default async function ValdirPage() {
           <Titulo>Me acompanhe</Titulo>
           {[
             { href: INSTAGRAM, texto: "Instagram @valdirpereira.imoveis" },
+            { href: INSTAGRAM_DUNNA, texto: "Instagram @dunnaimoveisdepraia" },
             { href: YOUTUBE, texto: "YouTube: tours completos" },
           ].map((l) => (
             <a

@@ -83,13 +83,13 @@ export default async function ValdirPage() {
       `}</style>
       <main className="pb-12">
         <header className="relative isolate overflow-hidden bg-[#0a0a0a] text-center text-white">
-          <div className="relative mx-auto aspect-[1/1] w-full max-w-[560px]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[560px] sm:aspect-[5/6]">
             <Image
               src="/valdir/hero.jpg"
               alt="Valdir Pereira"
               fill
               sizes="(max-width: 560px) 100vw, 560px"
-              className="object-cover object-[50%_20%]"
+              className="object-cover object-[50%_15%]"
               priority
             />
             {/* tinge dourado sobre a foto + degradê para o preto embaixo */}

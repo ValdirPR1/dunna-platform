@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Outfit } from "next/font/google";
+import { MessageCircle, Building2, User, PlayCircle } from "lucide-react";
 import "../site/site.css";
 import {
   getCorretorPorCreci,
@@ -56,8 +57,14 @@ export default async function ValdirPage() {
   const imoveis = corretor ? await getImoveisDoCorretor(corretor.id, 8) : [];
   const numero = soDigitos(corretor?.telefone);
 
-  const Titulo = ({ children }: { children: React.ReactNode }) => (
-    <h2 className="rotulo-luxo mb-5 mt-12 text-gold">
+  const Titulo = ({
+    children,
+    id,
+  }: {
+    children: React.ReactNode;
+    id?: string;
+  }) => (
+    <h2 id={id} className="rotulo-luxo mb-5 mt-12 scroll-mt-6 text-gold">
       <span className="fio-luxo" />
       {children}
     </h2>
@@ -65,7 +72,7 @@ export default async function ValdirPage() {
 
   return (
     <div className={`${outfit.variable} site-luxo`}>
-      <main className="pb-12">
+      <main className="scroll-smooth pb-28">
         <header className="relative overflow-hidden bg-gradient-to-b from-[#0a0a0a] via-[#1c1a17] to-gold-dark px-6 pb-20 pt-10 text-center text-white">
           <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/25 blur-3xl" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -113,7 +120,7 @@ export default async function ValdirPage() {
             </small>
           </a>
 
-          <Titulo>Imóveis em destaque</Titulo>
+          <Titulo id="imoveis">Imóveis em destaque</Titulo>
 
           {imoveis.length === 0 && (
             <p className="bg-white p-4 text-sm text-slate-600 shadow-sm">
@@ -189,7 +196,7 @@ export default async function ValdirPage() {
             </span>
           </a>
 
-          <Titulo>Sobre mim</Titulo>
+          <Titulo id="sobre">Sobre mim</Titulo>
           <div className="bg-white p-5 text-sm font-light leading-relaxed shadow-sm">
             <p>
               Há mais de 10 anos ajudo famílias e investidores a encontrar o
@@ -224,6 +231,47 @@ export default async function ValdirPage() {
             Dunna Imóveis de Praia · CRECI 19602-J
           </footer>
         </div>
+
+        <nav
+          aria-label="Menu rápido"
+          className="fixed inset-x-0 bottom-4 z-50 mx-auto flex w-[calc(100%-2rem)] max-w-[440px] items-stretch justify-between gap-1 bg-gradient-to-r from-[#0a0a0a] via-[#1c1a17] to-[#2a2218] p-1.5 shadow-2xl ring-1 ring-gold/40"
+        >
+          <a
+            href={linkWhatsapp(
+              numero,
+              "Olá Valdir! Vi seu Instagram e quero receber mais informações sobre imóveis de praia."
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-1 flex-col items-center gap-1 bg-gradient-to-r from-gold-dark via-gold to-gold-light px-2 py-2.5 text-white"
+          >
+            <MessageCircle size={18} />
+            <span className="rotulo-luxo !text-[0.6rem]">WhatsApp</span>
+          </a>
+          <a
+            href="#imoveis"
+            className="flex flex-1 flex-col items-center gap-1 px-2 py-2.5 text-white/85 transition hover:text-gold-light"
+          >
+            <Building2 size={18} />
+            <span className="rotulo-luxo !text-[0.6rem]">Imóveis</span>
+          </a>
+          <a
+            href={YOUTUBE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-1 flex-col items-center gap-1 px-2 py-2.5 text-white/85 transition hover:text-gold-light"
+          >
+            <PlayCircle size={18} />
+            <span className="rotulo-luxo !text-[0.6rem]">YouTube</span>
+          </a>
+          <a
+            href="#sobre"
+            className="flex flex-1 flex-col items-center gap-1 px-2 py-2.5 text-white/85 transition hover:text-gold-light"
+          >
+            <User size={18} />
+            <span className="rotulo-luxo !text-[0.6rem]">Sobre</span>
+          </a>
+        </nav>
       </main>
     </div>
   );

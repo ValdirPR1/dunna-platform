@@ -74,33 +74,41 @@ export default async function ValdirPage() {
     <div className={`${outfit.variable} site-luxo`}>
       <style>{`html{scroll-behavior:smooth}`}</style>
       <main className="pb-12">
-        <header className="relative overflow-hidden bg-gradient-to-b from-[#0a0a0a] via-[#1c1a17] to-gold-dark px-6 pb-20 pt-10 text-center text-white">
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/25 blur-3xl" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo/dunna-site-branco.png"
-            alt="Dunna Imóveis de Praia"
-            className="entrada-luxo mx-auto mb-8 h-9 w-auto"
-          />
-          <div className="entrada-luxo-2 relative mx-auto mb-6 h-40 w-40 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark p-[3px] shadow-[0_0_60px_rgba(184,151,90,0.45)]">
-            <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-[#0a0a0a]">
+        <header className="relative isolate overflow-hidden bg-[#0a0a0a] text-center text-white">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[560px] sm:aspect-[5/6]">
             <Image
-              src="/valdir/foto.jpg"
+              src="/valdir/hero.jpg"
               alt="Valdir Pereira"
               fill
-              sizes="160px"
-              className="object-cover object-[50%_20%]"
+              sizes="(max-width: 560px) 100vw, 560px"
+              className="object-cover object-[50%_15%]"
               priority
             />
+            {/* tinge dourado sobre a foto + degradê para o preto embaixo */}
+            <div className="absolute inset-0 bg-gradient-to-br from-gold/30 via-transparent to-[#0a0a0a]/40 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/55 via-35% to-transparent to-65%" />
+            <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0a0a0a]/80 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-gold-dark/40 to-transparent" />
+
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo/dunna-site-branco.png"
+              alt="Dunna Imóveis de Praia"
+              className="entrada-luxo absolute left-1/2 top-6 h-9 w-auto -translate-x-1/2"
+            />
+
+            <div className="absolute inset-x-0 bottom-0 px-6 pb-14">
+              <h1 className="entrada-luxo-2 text-4xl text-white">
+                Valdir Pereira
+              </h1>
+              <p className="entrada-luxo-3 mt-2 text-sm font-light text-white/80">
+                Dunna Imóveis de Praia · Litoral de Pernambuco
+              </p>
+              <span className="rotulo-luxo entrada-luxo-3 mt-4 inline-block border border-gold/70 px-3 py-1.5 text-gold-light">
+                CRECI {CRECI_VALDIR}
+              </span>
             </div>
           </div>
-          <h1 className="entrada-luxo-2 text-3xl text-white">Valdir Pereira</h1>
-          <p className="entrada-luxo-3 mt-2 text-sm font-light text-white/70">
-            Dunna Imóveis de Praia · Litoral de Pernambuco
-          </p>
-          <span className="rotulo-luxo entrada-luxo-3 mt-4 inline-block border border-gold/60 px-3 py-1.5 text-gold-light">
-            CRECI {CRECI_VALDIR}
-          </span>
         </header>
 
         <div className="mx-auto max-w-[480px] px-5">

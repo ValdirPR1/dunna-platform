@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   description:
     "Imóveis de praia no litoral de Pernambuco e Alagoas: Porto de Galinhas, Carneiros, Muro Alto, Tamandaré e Milagres. CRECI-PE 15495 · CRECI-AL 11879.",
   alternates: { canonical: "/valdir" },
+  robots: { index: false, follow: false },
 };
 
 function formatarPreco(valor: number) {

@@ -7,7 +7,7 @@ import {
   getCorretorPorCreci,
   getImoveisDoCorretor,
 } from "@/features/site/services/imoveis.service";
-import { SEM_OTIMIZACAO_IMAGEM } from "@/lib/imagemConfig";
+import CarrosselFotos from "./CarrosselFotos";
 
 // Página do link da bio do Instagram do Valdir. Lê os imóveis direto
 // do banco (mesma fonte do site), então preço, fotos e lista sempre
@@ -201,31 +201,28 @@ export default async function ValdirPage() {
               .filter(Boolean)
               .join(" · ");
 
+            const href = `/site/imoveis/${imovel.slug}`;
+            // capa primeiro, depois outras fotos (sem repetir), até 3
+            const fotosCard = [
+              ...new Set(
+                [imovel.foto_capa, ...(imovel.fotos ?? [])].filter(
+                  (f): f is string => !!f
+                )
+              ),
+            ].slice(0, 3);
+
             return (
-              <a
+              <div
                 key={imovel.id}
-                href={`/site/imoveis/${imovel.slug}`}
-                className="zoom-luxo mb-5 block overflow-hidden bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                className="mb-5 overflow-hidden bg-white shadow-sm transition hover:shadow-md"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#d9cfc2] via-[#c9bcab] to-[#b8a88f]">
-                  {imovel.foto_capa && (
-                    <Image
-                      src={imovel.foto_capa}
-                      alt={imovel.titulo}
-                      fill
-                      sizes="(max-width: 480px) 100vw, 440px"
-                      className="object-cover"
-                      unoptimized={SEM_OTIMIZACAO_IMAGEM}
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/5" />
-                  {local && (
-                    <span className="rotulo-luxo absolute left-3 top-3 bg-gradient-to-r from-gold-dark to-gold px-2.5 py-1 text-white">
-                      {local}
-                    </span>
-                  )}
-                </div>
-                <div className="px-5 pb-5 pt-4">
+                <CarrosselFotos
+                  fotos={fotosCard}
+                  titulo={imovel.titulo}
+                  href={href}
+                  local={local}
+                />
+                <a href={href} className="block px-5 pb-5 pt-4">
                   <h3 className="text-lg text-navy">{imovel.titulo}</h3>
                   {specs && (
                     <p className="mt-0.5 text-[13px] font-light text-slate-500">
@@ -238,8 +235,8 @@ export default async function ValdirPage() {
                   <span className="rotulo-luxo mt-3 inline-block text-navy">
                     Ver detalhes →
                   </span>
-                </div>
-              </a>
+                </a>
+              </div>
             );
           })}
 

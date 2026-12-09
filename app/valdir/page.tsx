@@ -22,6 +22,7 @@ const outfit = Outfit({
 });
 
 const CRECI_VALDIR = "15495";
+const CRECI_ALAGOAS = "11879";
 const WHATSAPP_PADRAO = "5581999888975";
 const INSTAGRAM = "https://www.instagram.com/valdirpereira.imoveis/";
 const YOUTUBE = "https://www.youtube.com/@valdirpereiracorretor";
@@ -30,7 +31,7 @@ const SITE = "/site";
 export const metadata: Metadata = {
   title: "Valdir Pereira | Dunna Imóveis de Praia",
   description:
-    "Imóveis de praia no litoral de Pernambuco: Porto de Galinhas, Carneiros, Muro Alto e Tamandaré. CRECI 15495.",
+    "Imóveis de praia no litoral de Pernambuco e Alagoas: Porto de Galinhas, Carneiros, Muro Alto, Tamandaré e Milagres. CRECI-PE 15495 · CRECI-AL 11879.",
   alternates: { canonical: "/valdir" },
 };
 
@@ -109,10 +110,10 @@ export default async function ValdirPage() {
                 Valdir Pereira
               </h1>
               <p className="entrada-luxo-3 mt-2 text-sm font-light text-white/80">
-                Dunna Imóveis de Praia · Litoral de Pernambuco
+                Dunna Imóveis de Praia · Litoral de Pernambuco e Alagoas
               </p>
               <span className="rotulo-luxo entrada-luxo-3 mt-4 inline-block border border-gold/70 px-3 py-1.5 text-gold-light">
-                CRECI {CRECI_VALDIR}
+                CRECI-PE {CRECI_VALDIR} · CRECI-AL {CRECI_ALAGOAS}
               </span>
             </div>
           </div>
@@ -257,7 +258,7 @@ export default async function ValdirPage() {
           <div className="bg-white p-5 text-sm font-light leading-relaxed shadow-sm">
             <p>
               Há mais de 10 anos ajudo famílias e investidores a encontrar o
-              imóvel de praia certo no litoral de Pernambuco.
+              imóvel de praia certo no litoral de Pernambuco e de Alagoas.
             </p>
             <p className="mt-3">
               Atendimento com transparência e confiança, do primeiro contato
@@ -283,7 +284,7 @@ export default async function ValdirPage() {
 
           <footer className="mt-10 text-center text-xs font-light text-slate-500">
             <span className="fio-luxo !mr-0 mb-4 block !w-10 mx-auto" />
-            Valdir Pereira · CRECI {CRECI_VALDIR}
+            Valdir Pereira · CRECI-PE {CRECI_VALDIR} · CRECI-AL {CRECI_ALAGOAS}
             <br />
             Dunna Imóveis de Praia · CRECI 19602-J
           </footer>

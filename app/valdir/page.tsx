@@ -66,22 +66,25 @@ export default async function ValdirPage() {
   return (
     <div className={`${outfit.variable} site-luxo`}>
       <main className="pb-12">
-        <header className="bg-navy px-6 pb-16 pt-10 text-center text-white">
+        <header className="relative overflow-hidden bg-gradient-to-b from-[#0a0a0a] via-[#1c1a17] to-gold-dark px-6 pb-20 pt-10 text-center text-white">
+          <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gold/25 blur-3xl" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo/dunna-site-branco.png"
             alt="Dunna Imóveis de Praia"
             className="entrada-luxo mx-auto mb-8 h-9 w-auto"
           />
-          <div className="entrada-luxo-2 relative mx-auto mb-5 h-28 w-28 overflow-hidden rounded-full border border-gold">
+          <div className="entrada-luxo-2 relative mx-auto mb-6 h-40 w-40 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark p-[3px] shadow-[0_0_60px_rgba(184,151,90,0.45)]">
+            <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-[#0a0a0a]">
             <Image
               src="/valdir/foto.jpg"
               alt="Valdir Pereira"
               fill
-              sizes="112px"
-              className="object-cover"
+              sizes="160px"
+              className="object-cover object-[50%_20%]"
               priority
             />
+            </div>
           </div>
           <h1 className="entrada-luxo-2 text-3xl text-white">Valdir Pereira</h1>
           <p className="entrada-luxo-3 mt-2 text-sm font-light text-white/70">
@@ -100,7 +103,7 @@ export default async function ValdirPage() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative -mt-7 block bg-gold px-4 py-4 text-center text-white shadow-lg transition hover:bg-gold-dark"
+            className="relative -mt-8 block bg-gradient-to-r from-gold-dark via-gold to-gold-light px-4 py-4 text-center text-white shadow-xl transition hover:brightness-110"
           >
             <span className="rotulo-luxo block">
               Falar com o Valdir no WhatsApp
@@ -137,7 +140,7 @@ export default async function ValdirPage() {
                 href={`/site/imoveis/${imovel.slug}`}
                 className="zoom-luxo mb-5 block overflow-hidden bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-navy">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#d9cfc2] via-[#c9bcab] to-[#b8a88f]">
                   {imovel.foto_capa && (
                     <Image
                       src={imovel.foto_capa}
@@ -148,8 +151,9 @@ export default async function ValdirPage() {
                       unoptimized={SEM_OTIMIZACAO_IMAGEM}
                     />
                   )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/5" />
                   {local && (
-                    <span className="rotulo-luxo absolute left-3 top-3 bg-gold px-2.5 py-1 text-white">
+                    <span className="rotulo-luxo absolute left-3 top-3 bg-gradient-to-r from-gold-dark to-gold px-2.5 py-1 text-white">
                       {local}
                     </span>
                   )}
@@ -174,7 +178,7 @@ export default async function ValdirPage() {
 
           <a
             href={`${SITE}/imoveis`}
-            className="mb-5 block bg-navy p-5 text-white shadow-sm transition hover:-translate-y-1"
+            className="mb-5 block bg-gradient-to-br from-[#0a0a0a] via-[#1c1a17] to-gold-dark p-5 text-white shadow-sm transition hover:-translate-y-1"
           >
             <h3 className="text-lg text-white">Veja todos os imóveis</h3>
             <p className="mt-1 text-[13px] font-light text-white/70">

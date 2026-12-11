@@ -136,9 +136,11 @@ export default async function MiniSite({ config }: { config: MiniSiteConfig }) {
                 <br />
                 Litoral de Pernambuco e Alagoas
               </p>
-              <span className="rotulo-luxo entrada-luxo-3 mt-4 inline-block border border-gold/70 px-3 py-1.5 text-gold-light">
-                {creciRotulo}
-              </span>
+              {creciRotulo && (
+                <span className="rotulo-luxo entrada-luxo-3 mt-4 inline-block border border-gold/70 px-3 py-1.5 text-gold-light">
+                  {creciRotulo}
+                </span>
+              )}
             </div>
           </div>
         </header>

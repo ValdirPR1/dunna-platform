@@ -24,6 +24,10 @@ export default function EdnaldoPage() {
         whatsappPadrao: "5581995133378",
         whatsapp: "5581995133378",
         fotoHero: "/ednaldo/hero.jpg",
+        instagram: {
+          url: "https://www.instagram.com/porto_imobiliario/",
+          texto: "Instagram @porto_imobiliario",
+        },
         sobre: [
           "Com cerca de 4 anos de experiência, atuo com dedicação e visão comercial para encontrar o imóvel de praia certo no litoral de Pernambuco e de Alagoas.",
           "Atendimento com transparência e confiança, do primeiro contato até a entrega das chaves.",

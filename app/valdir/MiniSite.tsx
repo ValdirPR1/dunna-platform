@@ -33,6 +33,7 @@ export type MiniSiteConfig = {
   campoMarcacao: "mostrar_minisite_valdir" | "mostrar_minisite_ednaldo";
   creciRotulo?: string; // se vazio, usa o CRECI do cadastro
   whatsappPadrao: string;
+  whatsapp?: string; // se informado, tem prioridade sobre o telefone do cadastro
   fotoHero?: string; // se vazio, usa a foto do cadastro
   instagram?: { url: string; texto: string };
   youtube?: string;
@@ -72,7 +73,7 @@ export default async function MiniSite({ config }: { config: MiniSiteConfig }) {
       : corretor
         ? await getImoveisDoCorretor(corretor.id, 8)
         : [];
-  const numero = soDigitos(corretor?.telefone, config.whatsappPadrao);
+  const numero = config.whatsapp ?? soDigitos(corretor?.telefone, config.whatsappPadrao);
   const fotoHero = config.fotoHero ?? corretor?.foto ?? null;
   const creciRotulo = config.creciRotulo ?? (corretor?.creci ? `CRECI ${corretor.creci}` : "");
   const { nome, primeiroNome } = config;

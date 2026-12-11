@@ -64,6 +64,8 @@ destaque?: boolean;
 
 mostrar_minisite_valdir?: boolean;
 
+mostrar_minisite_ednaldo?: boolean;
+
 publicar_site?: boolean;
 
 publicar_instagram?: boolean;

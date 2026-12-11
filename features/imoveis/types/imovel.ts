@@ -22,6 +22,7 @@ export interface Imovel {
   iptu_periodicidade: string | null;
   destaque: boolean | null;
   mostrar_minisite_valdir?: boolean | null;
+  mostrar_minisite_ednaldo?: boolean | null;
   publicado: boolean | null;
   ativo: boolean | null;
   descricao: string | null;

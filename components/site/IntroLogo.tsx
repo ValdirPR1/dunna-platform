@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 // abre revelando o vídeo da praia. Aparece só na primeira visita de cada
 // sessão e tem botão de pular. Estilos em app/site/site.css (.intro-*).
 const CHAVE = "dunna-intro-vista";
-const DURACAO_MS = 3600;
+const DURACAO_MS = 5600;
 
 export default function IntroLogo() {
   const [fase, setFase] = useState<"oculta" | "ativa" | "saindo">("oculta");
@@ -75,6 +75,14 @@ export default function IntroLogo() {
         <path className="intro-camada intro-c2" fill="url(#intro-ouro)" d="M1.0 68.8 L1.0 80.0 L2.0 81.8 L2.0 111.0 L3.2 115.5 L9.2 124.5 L23.2 136.5 L44.5 152.0 L49.2 156.5 L74.5 175.0 L104.2 198.5 L120.5 210.0 L174.2 251.5 L182.8 254.8 L189.0 253.8 L195.5 250.5 L202.2 245.0 L205.5 243.5 L221.2 231.0 L329.5 151.5 L339.5 141.5 L343.8 134.0 L346.8 125.0 L346.8 82.8 L347.8 81.0 L347.8 75.8 L346.8 74.0 L346.2 68.0 L333.8 87.5 L316.5 104.8 L194.5 194.8 L186.0 199.0 L182.8 199.0 L176.2 195.8 L107.2 143.8 L68.5 113.2 L35.2 88.8 L3.0 62.8 L2.0 63.2 L2.0 67.0Z" />
         <path className="intro-camada intro-c3" fill="url(#intro-ouro)" d="M82.0 52.8 L83.2 56.5 L85.2 58.8 L117.2 84.5 L120.5 82.8 L131.2 71.0 L143.2 62.0 L157.8 54.8 L171.8 50.8 L187.0 49.8 L188.8 50.8 L197.0 50.8 L212.0 54.8 L227.5 63.0 L244.5 76.8 L255.8 88.8 L258.0 88.8 L260.5 86.8 L264.8 81.2 L279.8 66.0 L279.8 60.8 L273.5 51.2 L266.8 43.2 L252.5 29.0 L238.5 18.2 L222.0 9.0 L211.0 5.0 L198.0 2.0 L182.8 2.0 L181.5 1.2 L179.0 2.0 L166.8 2.0 L165.0 3.0 L156.8 4.0 L141.8 9.0 L130.2 14.2 L114.2 24.2 L99.2 36.0Z" />
       </svg>
+
+      <p className="intro-nome">
+        {"DUNNA".split("").map((letra, i) => (
+          <span key={i} style={{ animationDelay: `${1.9 + i * 0.14}s` }}>
+            {letra}
+          </span>
+        ))}
+      </p>
 
       <p className="intro-legenda">Imóveis de praia</p>
 

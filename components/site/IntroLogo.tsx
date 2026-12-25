@@ -1,6 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Jost } from "next/font/google";
+
+// Jost é a fonte mais parecida com a das letras da logo (geométrica fina,
+// estilo Futura).
+const jost = Jost({
+  subsets: ["latin"],
+  weight: ["300", "400"],
+  display: "swap",
+});
 
 // Abertura da home: cortina escura com o símbolo da Dunna entrando camada
 // por camada (base grafite, traço dourado, arco), e depois a cortina se
@@ -65,7 +74,7 @@ export default function IntroLogo() {
         <path className="intro-camada intro-c3" fill="#ffffff" d="M82.0 52.8 L83.2 56.5 L85.2 58.8 L117.2 84.5 L120.5 82.8 L131.2 71.0 L143.2 62.0 L157.8 54.8 L171.8 50.8 L187.0 49.8 L188.8 50.8 L197.0 50.8 L212.0 54.8 L227.5 63.0 L244.5 76.8 L255.8 88.8 L258.0 88.8 L260.5 86.8 L264.8 81.2 L279.8 66.0 L279.8 60.8 L273.5 51.2 L266.8 43.2 L252.5 29.0 L238.5 18.2 L222.0 9.0 L211.0 5.0 L198.0 2.0 L182.8 2.0 L181.5 1.2 L179.0 2.0 L166.8 2.0 L165.0 3.0 L156.8 4.0 L141.8 9.0 L130.2 14.2 L114.2 24.2 L99.2 36.0Z" />
       </svg>
 
-      <p className="intro-nome">
+      <p className={`intro-nome ${jost.className}`}>
         {"DUNNA".split("").map((letra, i) => (
           <span key={i} style={{ animationDelay: `${3.2 + i * 0.28}s` }}>
             {letra}
@@ -73,7 +82,7 @@ export default function IntroLogo() {
         ))}
       </p>
 
-      <p className="intro-legenda">Imóveis de praia</p>
+      <p className={`intro-legenda ${jost.className}`}>Imóveis de praia</p>
 
       <button type="button" onClick={pular} className="intro-pular">
         Pular

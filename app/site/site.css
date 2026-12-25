@@ -186,7 +186,7 @@
   width: clamp(72px, 8vw, 104px);
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 0 0 rgba(217, 162, 79, 0));
+  filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
   animation: intro-brilho 2s 3.6s ease-in-out both;
 }
 .site-luxo .intro-camada {
@@ -255,9 +255,9 @@
 @keyframes intro-brilho {
   0%,
   100% {
-    filter: drop-shadow(0 0 0 rgba(217, 162, 79, 0));
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
   }
   50% {
-    filter: drop-shadow(0 0 22px rgba(217, 162, 79, 0.55));
+    filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.45));
   }
 }

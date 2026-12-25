@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 // abre revelando o vídeo da praia. Aparece só na primeira visita de cada
 // sessão e tem botão de pular. Estilos em app/site/site.css (.intro-*).
 const CHAVE = "dunna-intro-vista";
-const DURACAO_MS = 5600;
+const DURACAO_MS = 8400;
 
 export default function IntroLogo() {
   const [fase, setFase] = useState<"oculta" | "ativa" | "saindo">("oculta");
@@ -78,7 +78,7 @@ export default function IntroLogo() {
 
       <p className="intro-nome">
         {"DUNNA".split("").map((letra, i) => (
-          <span key={i} style={{ animationDelay: `${1.9 + i * 0.14}s` }}>
+          <span key={i} style={{ animationDelay: `${3.2 + i * 0.28}s` }}>
             {letra}
           </span>
         ))}

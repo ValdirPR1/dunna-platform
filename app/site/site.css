@@ -183,47 +183,48 @@
   visibility: hidden;
 }
 .site-luxo .intro-simbolo {
-  width: clamp(120px, 18vw, 190px);
+  width: clamp(72px, 8vw, 104px);
   height: auto;
   overflow: visible;
   filter: drop-shadow(0 0 0 rgba(217, 162, 79, 0));
-  animation: intro-brilho 1.6s 2.2s ease-in-out both;
+  animation: intro-brilho 2s 3.6s ease-in-out both;
 }
 .site-luxo .intro-camada {
   opacity: 0;
-  animation: intro-entrar 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: intro-entrar 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 .site-luxo .intro-c1 {
-  animation-delay: 0.2s;
+  animation-delay: 0.4s;
 }
 .site-luxo .intro-c2 {
-  animation-delay: 0.75s;
-}
-.site-luxo .intro-c3 {
   animation-delay: 1.3s;
 }
+.site-luxo .intro-c3 {
+  animation-delay: 2.2s;
+}
 .site-luxo .intro-nome {
-  margin-top: 2.2rem;
+  margin-top: 2.4rem;
   display: flex;
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-size: clamp(2.8rem, 8vw, 5rem);
   font-weight: 300;
-  letter-spacing: 0.28em;
-  padding-left: 0.28em;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  padding-left: 0.26em;
   color: #f5f1ec;
 }
 .site-luxo .intro-nome span {
   opacity: 0;
-  animation: subir-luxo 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  animation: subir-luxo 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 .site-luxo .intro-legenda {
-  margin-top: 1.1rem;
-  font-size: 0.7rem;
+  margin-top: 1.6rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: rgba(217, 191, 139, 0.85);
   opacity: 0;
-  animation: subir-luxo 0.9s 2.9s ease both;
+  animation: subir-luxo 1.2s 5s ease both;
 }
 .site-luxo .intro-pular {
   position: absolute;

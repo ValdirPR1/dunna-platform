@@ -6,6 +6,7 @@ export const revalidate = 120;
 
 import type { Metadata } from "next";
 import Hero from "@/components/site/Hero";
+import IntroLogo from "@/components/site/IntroLogo";
 import SearchBar from "@/components/site/SearchBar";
 import HomeIntro from "@/components/site/HomeIntro";
 import ManifestoHome from "@/components/site/ManifestoHome";
@@ -47,6 +48,8 @@ export default async function HomePage() {
 
   return (
     <>
+      <IntroLogo />
+
       <Hero />
 
       <SearchBar />
